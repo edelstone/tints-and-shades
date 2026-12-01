@@ -31,7 +31,7 @@
   "license": "MIT",
   "dependencies": {
     "@edelstone/tints-and-shades": "file:packages/tints-and-shades",
-    "@melloware/coloris": "^0.25.0",
+    "@melloware/coloris": "^0.26.0",
     "color-name-list": "^14.54.2"
   },
   "devDependencies": {
