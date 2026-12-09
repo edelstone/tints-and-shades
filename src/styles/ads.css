@@ -51,7 +51,7 @@
       }
 
       .carbon-via {
-        color: var(--gray-400);
+        color: var(--ad-attribution-color);
       }
     }
   }
@@ -61,7 +61,7 @@
     gap: .25rem;
 
     a {
-      color: var(--black);
+      color: var(--text-primary);
     }
 
     img {
@@ -69,36 +69,13 @@
     }
 
     .carbon-responsive-wrap {
-      background-color: var(--gray-50);
-      border-color: var(--gray-50);
+      background-color: var(--surface-muted-background);
+      border-color: var(--surface-muted-background);
       border-radius: var(--radius-main);
     }
 
     .carbon-poweredby {
       opacity: .75;
-    }
-  }
-}
-
-.darkmode-active {
-  #carbonads {
-    #carbon-cover {
-      .carbon-footer {
-        .carbon-via {
-          color: var(--gray-300);
-        }
-      }
-    }
-
-    #carbon-responsive {
-      .carbon-responsive-wrap {
-        background-color: var(--black-transparent);
-        border-color: var(--black-transparent);
-      }
-
-      a {
-        color: var(--gray-100);
-      }
     }
   }
 }

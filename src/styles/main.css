@@ -15,7 +15,7 @@ html {
 
 html,
 body {
-	background-color: var(--white);
+	background-color: var(--page-background);
 	transition: background-color 220ms ease;
 }
 
@@ -25,7 +25,7 @@ body {
 	font-family: var(--font-primary);
 	font-weight: normal;
 	text-align: center;
-	color: var(--black);
+	color: var(--text-primary);
 
 	&.modal-open {
 		overflow: hidden;
@@ -35,7 +35,7 @@ body {
 }
 
 a {
-	color: var(--black);
+	color: var(--text-primary);
 	text-decoration-thickness: 2px;
 
 	&:hover {
@@ -66,24 +66,24 @@ a {
 		width: 100%;
 
 		.icon-button {
-			background-color: var(--gray-50);
+			background-color: var(--surface-muted-background);
 			border: none;
-			color: var(--black);
+			color: var(--text-primary);
 			cursor: pointer;
 			display: grid;
 			padding: 0;
-			border-radius: 50%;
+			border-radius: var(--radius-circle);
 			height: 4.8rem;
 			width: 4.8rem;
 			text-decoration: none;
 			place-items: center;
 
 			&:hover {
-				background-color: var(--gray-100);
+				background-color: var(--control-hover-background);
 			}
 
 			&:active {
-				background-color: color-mix(in srgb, var(--gray-100) 92%, var(--black));
+				background-color: var(--control-active-background);
 			}
 
 			svg {
@@ -116,7 +116,7 @@ a {
 			font-size: 5.6rem;
 			font-weight: 900;
 			line-height: 1.1;
-			color: var(--white);
+			color: var(--header-title-color);
 			padding: 1rem 2rem;
 			display: block;
 			width: 70rem;
@@ -196,9 +196,9 @@ body:has(.docs) .header {
 			justify-content: center;
 			padding: 0;
 			border: none;
-			border-radius: 50%;
-			background-color: var(--white);
-			color: var(--black);
+			border-radius: var(--radius-circle);
+			background-color: var(--picker-button-background);
+			color: var(--text-primary);
 			box-shadow: var(--shadow-main);
 			cursor: pointer;
 			transition: opacity 150ms ease-in-out, transform 150ms ease-in-out;
@@ -287,13 +287,14 @@ body:has(.docs) .header {
 	textarea {
 		padding: 1.6rem;
 		min-height: 24rem;
-		background-color: var(--gray-50);
-		border: 1px solid var(--gray-200);
+		background-color: var(--field-background);
+		border: 1px solid var(--field-border);
 		word-spacing: .25rem;
 		border-radius: var(--radius-main);
 		resize: none;
 		width: 100%;
 		font-family: var(--font-monospace);
+		color: var(--text-primary);
 
 		@media (pointer: coarse) {
 			font-size: 16px;
@@ -338,7 +339,7 @@ body:has(.docs) .header {
 		position: absolute;
 		bottom: calc(100% + .6rem);
 		left: 50%;
-		background-color: var(--gray-600);
+		background-color: var(--tooltip-background);
 		color: var(--white);
 		padding: .6rem 1.2rem;
 		border-radius: var(--radius-main);
@@ -401,8 +402,8 @@ body:has(.docs) .header {
 	}
 
 	input.clr-color {
-		border-color: var(--gray-200);
-		background-color: var(--gray-50);
+		border-color: var(--field-border);
+		background-color: var(--field-background);
 		font-family: var(--font-monospace);
 	}
 }
@@ -451,8 +452,8 @@ body:has(.docs) .header {
 				border-radius: var(--radius-main);
 				padding: 1rem;
 				cursor: pointer;
-				background-color: var(--gray-50);
-				color: var(--black);
+				background-color: var(--surface-muted-background);
+				color: var(--text-primary);
 				display: inline-flex;
 
 				@media (max-width: 350px) {
@@ -465,18 +466,19 @@ body:has(.docs) .header {
 				}
 
 				&:hover {
-					background-color: var(--gray-100);
+					background-color: var(--control-hover-background);
 				}
 
 				&:active {
-					background-color: color-mix(in srgb, var(--gray-100) 92%, var(--black));
+					background-color: var(--control-active-background);
 				}
 
 				&.is-active {
-					background-color: var(--gray-200);
+					background-color: var(--control-selected-background);
+					box-shadow: var(--control-selected-shadow);
 
 					&:active {
-						background-color: color-mix(in srgb, var(--gray-200) 92%, var(--black));
+						background-color: var(--control-selected-active-background);
 					}
 				}
 			}
@@ -606,8 +608,8 @@ body:has(.docs) .header {
 			.step-selector-option {
 				border-color: transparent;
 				width: 4.5rem;
-				background-color: var(--gray-50);
-				color: var(--black);
+				background-color: var(--surface-muted-background);
+				color: var(--text-primary);
 				padding: 0;
 				font-size: 1.6rem;
 				font-weight: 500;
@@ -624,18 +626,19 @@ body:has(.docs) .header {
 				}
 
 				&:hover {
-					background-color: var(--gray-100);
+					background-color: var(--control-hover-background);
 				}
 
 				&:active {
-					background-color: color-mix(in srgb, var(--gray-100) 92%, var(--black));
+					background-color: var(--control-active-background);
 				}
 
 				&.is-active {
-					background-color: var(--gray-200);
+					background-color: var(--control-selected-background);
+					box-shadow: var(--control-selected-shadow);
 
 					&:active {
-						background-color: color-mix(in srgb, var(--gray-200) 92%, var(--black));
+						background-color: var(--control-selected-active-background);
 					}
 				}
 
@@ -671,7 +674,7 @@ body:has(.docs) .header {
 				font-size: 1.4rem;
 				line-height: normal;
 				font-weight: 500;
-				color: var(--black);
+				color: var(--text-primary);
 				flex: 1 1 0;
 				min-width: 0;
 				margin-right: 1.2rem;
@@ -685,7 +688,7 @@ body:has(.docs) .header {
 				background-color: transparent;
 				cursor: pointer;
 				display: inline-flex;
-				color: var(--black);
+				color: var(--text-primary);
 				padding: 0;
 
 				svg {
@@ -705,7 +708,7 @@ body:has(.docs) .header {
 				top: calc(100% + .4rem);
 				right: -1rem;
 				z-index: 20;
-				background-color: var(--white);
+				background-color: var(--dropdown-background);
 				border-radius: var(--radius-main);
 				box-shadow: var(--shadow-main);
 				white-space: nowrap;
@@ -714,7 +717,7 @@ body:has(.docs) .header {
 			.palette-complement-dropdown-item {
 				border: none;
 				background-color: transparent;
-				color: var(--black);
+				color: var(--text-primary);
 				font-size: 1.4rem;
 				line-height: 1.4;
 				text-align: left;
@@ -724,11 +727,11 @@ body:has(.docs) .header {
 				overflow: hidden;
 
 				&:is(:hover, :focus-visible) {
-					background-color: var(--gray-100);
+					background-color: var(--dropdown-hover-background);
 				}
 
 				&:active {
-					background-color: color-mix(in srgb, var(--gray-100) 92%, var(--black));
+					background-color: var(--dropdown-active-background);
 				}
 
 				&:first-child {
@@ -761,12 +764,12 @@ body:has(.docs) .header {
 	position: relative;
 	width: min(50rem, 100vw);
 	max-height: 60rem;
-	border: 1px solid var(--gray-200);
+	border: 1px solid var(--dialog-border);
 	border-radius: var(--radius-main);
 	padding: 1.6rem;
 	box-shadow: 0 20px 70px rgba(0, 0, 0, .25);
-	background-color: var(--white);
-	color: var(--black);
+	background-color: var(--page-background);
+	color: var(--text-primary);
 	overflow: hidden;
 	transform-origin: center;
 
@@ -787,7 +790,7 @@ body:has(.docs) .header {
 		border: none;
 		background-color: transparent;
 		cursor: pointer;
-		color: var(--black);
+		color: var(--text-primary);
 		padding: 0;
 
 		span {
@@ -810,7 +813,7 @@ body:has(.docs) .header {
 			width: 4.8rem;
 			height: 4.8rem;
 			padding: 0;
-			border-radius: 50%;
+			border-radius: var(--radius-circle);
 			border: none;
 			background-color: var(--white);
 			color: var(--black);
@@ -890,7 +893,7 @@ body:has(.docs) .header {
 
 			.export-tab {
 				background-color: transparent;
-				color: var(--gray-400);
+				color: var(--dialog-tab-color);
 				padding: .8rem 1.6rem;
 				cursor: pointer;
 				font-weight: 500;
@@ -901,12 +904,12 @@ body:has(.docs) .header {
 				user-select: none;
 
 				&:hover {
-					color: var(--black);
+					color: var(--text-primary);
 				}
 
 				&.is-active {
-					color: var(--black);
-					background-color: var(--gray-50);
+					color: var(--text-primary);
+					background-color: var(--surface-muted-background);
 				}
 			}
 		}
@@ -922,7 +925,7 @@ body:has(.docs) .header {
 				font-size: 1.4rem;
 				line-height: 1.5;
 				font-family: var(--font-monospace);
-				color: var(--black);
+				color: var(--text-primary);
 				margin: 0;
 				white-space: pre;
 				tab-size: 2;
@@ -930,29 +933,29 @@ body:has(.docs) .header {
 
 				.code-token-string,
 				.code-token-value {
-					color: var(--accent-light-1);
+					color: var(--syntax-string);
 				}
 
 				.code-token-key,
 				.code-token-keyword {
-					color: var(--accent-light-2);
+					color: var(--syntax-key);
 				}
 
 				.code-token-number {
-					color: var(--accent-light-3);
+					color: var(--syntax-number);
 				}
 
 				.code-token-function,
 				.code-token-selector {
-					color: var(--accent-light-4);
+					color: var(--syntax-function);
 				}
 
 				.code-token-comment {
-					color: var(--accent-light-5);
+					color: var(--syntax-comment);
 				}
 
 				.code-token-punctuation {
-					color: color-mix(in srgb, var(--black) 65%, var(--white));
+					color: var(--syntax-punctuation);
 				}
 			}
 
@@ -961,7 +964,7 @@ body:has(.docs) .header {
 				padding: 1.8rem;
 				flex: 1 1 auto;
 				border-radius: var(--radius-main);
-				background-color: var(--gray-50);
+				background-color: var(--surface-muted-background);
 				text-align: left;
 				overflow: auto;
 				overflow-anchor: none;
@@ -988,11 +991,11 @@ body:has(.docs) .header {
 				padding: 1.2rem 1.4rem;
 				border-radius: var(--radius-main);
 				border: none;
-				background-color: var(--gray-50);
+				background-color: var(--surface-muted-background);
 				font-family: var(--font-monospace);
 				resize: none;
 				min-height: 12rem;
-				color: var(--black);
+				color: var(--text-primary);
 			}
 		}
 
@@ -1108,7 +1111,7 @@ body:has(.docs) .header {
 	}
 
 	code {
-		background-color: var(--gray-100);
+		background-color: var(--inline-code-background);
 		font-size: 90%;
 		padding: .2rem .6rem;
 		border-radius: var(--radius-main);
@@ -1139,8 +1142,8 @@ body:has(.docs) .header {
 }
 
 .not-found {
-	background-color: var(--gray-50);
-	color: var(--black);
+	background-color: var(--surface-muted-background);
+	color: var(--text-primary);
 	display: inline-block;
 	padding: 4rem 8rem;
 	border-radius: var(--radius-main);

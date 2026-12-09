@@ -22,7 +22,7 @@
 
   const applyTheme = (theme, persist = false) => {
     const isDark = theme === "dark";
-    root.classList.toggle("darkmode-active", isDark);
+    root.dataset.theme = isDark ? "dark" : "light";
     if (toggle) {
       toggle.setAttribute("aria-pressed", String(isDark));
       toggle.dataset.themeState = isDark ? "dark" : "light";
@@ -41,11 +41,11 @@
     const storedTheme = getStoredTheme();
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     const nextTheme = storedTheme || (prefersDark ? "dark" : "light");
-    if (nextTheme === "dark" && !root.classList.contains("darkmode-active")) {
+    if (nextTheme === "dark" && root.dataset.theme !== "dark") {
       applyTheme("dark");
       return;
     }
-    if (nextTheme === "light" && root.classList.contains("darkmode-active")) {
+    if (nextTheme === "light" && root.dataset.theme !== "light") {
       applyTheme("light");
     }
   };
@@ -53,11 +53,11 @@
   const observer = new MutationObserver(() => {
     ensureThemeApplied();
   });
-  observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+  observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 
   if (toggle) {
     toggle.addEventListener("click", () => {
-      const nextTheme = root.classList.contains("darkmode-active") ? "light" : "dark";
+      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
       applyTheme(nextTheme, true);
     });
   }

@@ -239,7 +239,7 @@ const initColorPicker = () => {
 
   const normalizeHex = normalizeHexForPicker;
 
-  const getThemeMode = () => (document.documentElement.classList.contains("darkmode-active") ? "dark" : "light");
+  const getThemeMode = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   const WINDOW_REFRESH_HANDLER = "__tsColorPickerWindowRefreshHandler";
 
   let activePickerAnchor = null;

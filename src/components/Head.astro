@@ -47,7 +47,7 @@ const { pageTitle, canonicalUrl, is404Page = false } = Astro.props;
       const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       const useDark = stored ? stored === "dark" : prefersDark;
       if (useDark) {
-        document.documentElement.classList.add("darkmode-active");
+        document.documentElement.dataset.theme = "dark";
       }
     } catch (e) {}
   })();

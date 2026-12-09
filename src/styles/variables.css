@@ -14,19 +14,67 @@
   --gray-500: #4d4d4d;
   --gray-600: #1a1a1a;
 
-  --accent-light-1: #a31515;
-  --accent-light-2: #3556b3;
-  --accent-light-3: #2a7a3f;
-  --accent-light-4: #965c1a;
-  --accent-light-5: #566370;
-  --accent-dark-1: #ff5f5f;
-  --accent-dark-2: #5cc2ff;
-  --accent-dark-3: #7ee787;
-  --accent-dark-4: #ffa657;
-  --accent-dark-5: #8b949e;
-
   --radius-main: 6px;
+  --radius-circle: 50%;
   --shadow-main: 0 4px 10px 0 rgba(0, 0, 0, .25);
-  --font-primary: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  --font-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-primary: "Work Sans", system-ui, sans-serif;
+  --font-monospace: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --page-background: var(--white);
+  --text-primary: var(--black);
+  --header-title-color: var(--white);
+  --surface-muted-background: var(--gray-50);
+  --field-background: var(--gray-50);
+  --field-border: var(--gray-200);
+  --color-picker-background: var(--white);
+  --picker-button-background: var(--white);
+  --control-hover-background: var(--gray-100);
+  --control-active-background: color-mix(in srgb, var(--gray-100) 92%, var(--black));
+  --control-selected-background: var(--gray-200);
+  --control-selected-active-background: color-mix(in srgb, var(--gray-200) 92%, var(--black));
+  --control-selected-shadow: none;
+  --tooltip-background: var(--gray-600);
+  --dropdown-background: var(--white);
+  --dropdown-hover-background: var(--control-hover-background);
+  --dropdown-active-background: var(--control-active-background);
+  --dialog-border: var(--gray-200);
+  --dialog-tab-color: var(--gray-400);
+  --inline-code-background: var(--gray-100);
+  --syntax-string: #a31515;
+  --syntax-key: #3556b3;
+  --syntax-number: #2a7a3f;
+  --syntax-function: #965c1a;
+  --syntax-comment: #566370;
+  --syntax-punctuation: color-mix(in srgb, var(--black) 65%, var(--white));
+  --ad-attribution-color: var(--gray-400);
+}
+
+html[data-theme="dark"] {
+  --page-background: var(--gray-600);
+  --text-primary: var(--gray-100);
+  --header-title-color: var(--gray-50);
+  --surface-muted-background: var(--black-transparent);
+  --field-background: var(--gray-500);
+  --field-border: var(--gray-500);
+  --color-picker-background: var(--black);
+  --picker-button-background: var(--black-transparent);
+  --control-hover-background: var(--black);
+  --control-active-background: color-mix(in srgb, var(--black) 85%, var(--white));
+  --control-selected-background: var(--black);
+  --control-selected-active-background: var(--control-active-background);
+  --control-selected-shadow: inset 0 0 0 2px var(--gray-500);
+  --tooltip-background: var(--gray-500);
+  --dropdown-background: var(--black);
+  --dropdown-hover-background: var(--gray-600);
+  --dropdown-active-background: color-mix(in srgb, var(--gray-600) 92%, var(--white));
+  --dialog-border: var(--gray-600);
+  --dialog-tab-color: var(--gray-300);
+  --inline-code-background: var(--gray-500);
+  --syntax-string: #ff5f5f;
+  --syntax-key: #5cc2ff;
+  --syntax-number: #7ee787;
+  --syntax-function: #ffa657;
+  --syntax-comment: #8b949e;
+  --syntax-punctuation: color-mix(in srgb, var(--white) 65%, var(--black));
+  --ad-attribution-color: var(--gray-300);
 }
