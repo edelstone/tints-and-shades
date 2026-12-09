@@ -39,7 +39,6 @@
     "astro": "^7.4.0",
     "concurrently": "^10.0.6",
     "nodemon": "^3.1.14",
-    "sass": "^1.105.1",
     "turndown": "^7.2.4"
   }
 }

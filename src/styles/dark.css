@@ -1,0 +1,233 @@
+html.darkmode-active {
+  background-color: var(--gray-600);
+  color-scheme: dark;
+
+  body {
+    color: var(--gray-100);
+    background-color: var(--gray-600);
+
+    a {
+      color: var(--gray-100);
+    }
+
+    .header {
+      .preface {
+        .icon-button {
+          background-color: var(--black-transparent);
+          color: var(--gray-100);
+
+          &:hover {
+            background-color: var(--black);
+          }
+
+          &:active {
+            background-color: color-mix(in srgb, var(--black) 85%, var(--white));
+          }
+        }
+
+        .theme-toggle-icon {
+
+          .icon-tabler-sun-high {
+            display: inline-block;
+          }
+
+          .icon-tabler-moon {
+            display: none;
+          }
+        }
+
+      }
+
+      .title a {
+        color: var(--gray-50);
+      }
+    }
+
+    .form {
+      textarea {
+        background-color: var(--gray-500);
+        border-color: var(--gray-500);
+        color: var(--gray-100);
+      }
+
+      .color-picker-button {
+        background-color: var(--black-transparent);
+        color: var(--gray-100);
+      }
+    }
+
+    [data-tooltip]::after {
+      background-color: var(--gray-500);
+      color: var(--white);
+    }
+
+    #clr-picker {
+      background-color: var(--black);
+
+      input.clr-color {
+        background-color: var(--gray-500);
+        border-color: var(--gray-500);
+      }
+    }
+
+    .palettes {
+      .palette-controls {
+        .step-selector-option {
+          background-color: var(--black-transparent);
+          color: var(--gray-100);
+          border: none;
+
+          &.is-active {
+            box-shadow: inset 0 0 0 2px var(--gray-500);
+            opacity: 1;
+            background-color: var(--black);
+
+            &:active {
+              background-color: color-mix(in srgb, var(--black) 85%, var(--white));
+            }
+          }
+
+          &:hover {
+            background-color: var(--black);
+          }
+
+          &:active {
+            background-color: color-mix(in srgb, var(--black) 85%, var(--white));
+          }
+        }
+
+        .action-button {
+          background-color: var(--black-transparent);
+          color: var(--gray-100);
+
+          &:hover {
+            background-color: var(--black);
+          }
+
+          &:active {
+            background-color: color-mix(in srgb, var(--black) 85%, var(--white));
+          }
+
+          &.is-active {
+            border-color: var(--gray-400);
+            box-shadow: inset 0 0 0 2px var(--gray-500);
+            background-color: var(--black);
+
+            &:active {
+              background-color: color-mix(in srgb, var(--black) 85%, var(--white));
+            }
+          }
+        }
+      }
+
+      #tints-and-shades {
+        .palette-titlebar-name {
+          color: var(--gray-100);
+        }
+
+        .palette-titlebar-action {
+          color: var(--gray-100);
+        }
+
+        .palette-complement-dropdown-menu {
+          background-color: var(--black);
+        }
+
+        .palette-complement-dropdown-item {
+          color: var(--gray-100);
+
+          &:is(:hover, :focus-visible) {
+            background-color: var(--gray-600);
+            color: var(--white);
+          }
+
+          &:active {
+            background-color: color-mix(in srgb, var(--gray-600) 92%, var(--white));
+          }
+        }
+      }
+    }
+
+    .utility-dialog {
+      background-color: var(--gray-600);
+      color: var(--gray-100);
+      border-color: var(--gray-600);
+
+      .utility-dialog-close {
+        color: var(--gray-100);
+      }
+
+      &.export-dialog {
+        .export-tab {
+          color: var(--gray-300);
+
+          &:hover {
+            color: var(--gray-100);
+          }
+
+          &.is-active {
+            border-color: transparent;
+            color: var(--gray-100);
+            background-color: var(--black-transparent);
+          }
+        }
+
+        .export-body {
+          .export-output {
+            border-color: transparent;
+            background-color: var(--black-transparent)
+          }
+
+          .export-output-code {
+            color: var(--gray-100);
+
+            .code-token-string,
+            .code-token-value {
+              color: var(--accent-dark-1);
+            }
+
+            .code-token-key,
+            .code-token-keyword {
+              color: var(--accent-dark-2);
+            }
+
+            .code-token-number {
+              color: var(--accent-dark-3);
+            }
+
+            .code-token-function,
+            .code-token-selector {
+              color: var(--accent-dark-4);
+            }
+
+            .code-token-comment {
+              color: var(--accent-dark-5);
+            }
+
+            .code-token-punctuation {
+              color: color-mix(in srgb, var(--white) 65%, var(--black));
+            }
+          }
+        }
+      }
+
+      &.share-dialog {
+        .share-input {
+          background-color: var(--black-transparent);
+          color: var(--gray-100);
+        }
+      }
+    }
+
+    .docs {
+      code {
+        background-color: var(--gray-500);
+      }
+    }
+
+    .not-found {
+      background-color: var(--black-transparent);
+      color: var(--gray-100);
+    }
+  }
+}
