@@ -48,6 +48,8 @@ const normalizeHexStrictSix = (value) => {
 };
 
 const isAcceptedUserHex = (value) => USER_HEX_VALUE_RE.test(stripHexPrefix(value));
+const isNavigationFragment = (value) =>
+  typeof value === "string" && ["main", "color-values"].includes(value.replace(/^#/, ""));
 
 const parseUserHexValues = (value) => {
   if (typeof value !== "string") return null;
@@ -68,5 +70,6 @@ export {
   normalizeHexStrictSix,
   normalizeHexForPaletteCell,
   normalizeHexForPicker,
-  normalizeHexForExport
+  normalizeHexForExport,
+  isNavigationFragment
 };

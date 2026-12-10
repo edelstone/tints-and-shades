@@ -4,6 +4,7 @@ import exportUI from "./export-ui.js";
 import {
   isAcceptedUserHex,
   isActivationKey,
+  isNavigationFragment,
   normalizeHexStrictSix,
   normalizeHexForPaletteCell,
   parseUserHexValues
@@ -77,6 +78,7 @@ let palettes = null;
   const readHashState = () => {
     const rawHash = window.location.hash.slice(1);
     if (!rawHash) return {};
+    if (isNavigationFragment(rawHash)) return {};
 
     if (!rawHash.includes("=")) {
       const colors = rawHash.replace(/[,+.]/g, " ").replace(/#/g, "").trim();

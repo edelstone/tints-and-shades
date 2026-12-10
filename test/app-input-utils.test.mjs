@@ -8,7 +8,8 @@ import {
   normalizeHexForPaletteCell,
   normalizeHexForPicker,
   normalizeHexForExport,
-  normalizeHexStrictSix
+  normalizeHexStrictSix,
+  isNavigationFragment
 } from "../src/scripts/input-utils.js";
 import { normalizeHex } from "@edelstone/tints-and-shades";
 
@@ -31,6 +32,13 @@ test("isActivationKey accepts key strings, key codes, and key events", () => {
   assert.equal(isActivationKey({ which: 32 }), true);
   assert.equal(isActivationKey({ key: "Escape" }), false);
   assert.equal(isActivationKey(27), false);
+});
+
+test("isNavigationFragment distinguishes skip-link targets from palette hashes", () => {
+  assert.equal(isNavigationFragment("#color-values"), true);
+  assert.equal(isNavigationFragment("main"), true);
+  assert.equal(isNavigationFragment("#123456"), false);
+  assert.equal(isNavigationFragment("colors=123456"), false);
 });
 
 test("parseUserHexValues extracts and normalizes 3-character values", () => {

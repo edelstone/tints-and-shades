@@ -3,10 +3,23 @@ import exportUI from "./export-ui.js";
 import initShareUI from "./share-ui.js";
 import initColorPicker from "./color-picker.js";
 import initClipboard from "./clipboard.js";
+import { isNavigationFragment } from "./input-utils.js";
 
 const SETTINGS_STORAGE_KEY = "settings";
 const settings = { copyWithHashtag: false, tintShadeCount: 10 };
 const tintShadeOptions = [5, 10, 20];
+
+const wireSkipLinks = () => {
+  document.querySelectorAll('a.skip-link[href="#color-values"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const colorValuesElement = document.getElementById("color-values");
+      if (colorValuesElement) {
+        colorValuesElement.focus();
+      }
+    });
+  });
+};
 
 const setActiveCountButtons = (buttons, count) => {
   buttons.forEach((btn) => {
@@ -233,6 +246,7 @@ const applyUrlState = (urlState = {}) => {
 
 document.addEventListener("DOMContentLoaded", () => {
   wireTooltipHandlers();
+  wireSkipLinks();
 
   const urlState = palettes.readHashState ? palettes.readHashState() : {};
   initializeSettings(urlState);
@@ -272,6 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
       window.__tsIgnoreHashChange = false;
       return;
     }
+    if (isNavigationFragment(window.location.hash)) return;
     const nextState = palettes.readHashState ? palettes.readHashState() : {};
     applyUrlState(nextState);
   });
