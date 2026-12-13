@@ -92,7 +92,7 @@ Adds two palettes evenly spaced at 120° intervals around the color wheel, creat
 
 ## Figma plugin
 
-You can generate the same meticulously-crafted tints and shades without leaving your canvas (and automatically create local color styles, too). Grab the plugin [from the Figma Community](https://www.figma.com/community/plugin/1580658889126377365/tint-shade-generator).
+Generate the same meticulously-crafted tints and shades without leaving your Figma canvas (and automatically create local paint styles or color variables, too). Grab the plugin [from the Figma Community](https://www.figma.com/community/plugin/1580658889126377365/tint-shade-generator).
 
 ## Feedback and contributing
 
